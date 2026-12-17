@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Evently.API/Evently.API.csproj" />
+  <Project Path="Evently.Application/Evently.Application.csproj" />
+  <Project Path="Evently.Domain/Evently.Domain.csproj" />
+  <Project Path="Evently.Infrastructure/Evently.Infrastructure.csproj" />
+  <Project Path="Evently.Services/Evently.Services.csproj" />
+</Solution>
