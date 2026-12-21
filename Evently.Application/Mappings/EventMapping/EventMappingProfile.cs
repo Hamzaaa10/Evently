@@ -3,7 +3,7 @@ using Evently.Application.Features.Events.Commands.CreateEvent;
 using Evently.Domain.Entities;
 using Evently.Domain.Enums;
 
-namespace Evently.Application.Mappings;
+namespace Evently.Application.Mappings.EventMapping;
 
 public class EventMappingProfile : Profile
 {

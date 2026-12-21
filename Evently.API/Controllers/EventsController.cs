@@ -1,4 +1,5 @@
 ﻿using Evently.Application.Features.Events.Commands.CreateEvent;
+using Evently.Application.Features.Events.Commands.DeleteEvent;
 using Evently.Application.Features.Events.Queries.GetEventById;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -42,11 +43,40 @@ public class EventsController : ControllerBase
     }
     [HttpGet]
     public async Task<IActionResult> GetEventList(
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10,
+    CancellationToken cancellationToken = default)
+    {
+        var query = new GetEventListQuery(pageNumber, pageSize);
 
+        var eventList = await _sender.Send(query, cancellationToken);
+
+        return Ok(eventList);
+    }
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> UpdateEvent(
+    int id,
+    UpdateEventCommand command,
+    CancellationToken cancellationToken)
+    {
+        var result = await _sender.Send(
+            command with { Id = id },
+            cancellationToken);
+
+        if (!result)
+            return NotFound("Event not found.");
+
+        return NoContent();
+    }
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteEvent(
+        int id,
         CancellationToken cancellationToken)
     {
-        var query = new GetEventListQuery(1, 10);
-        var eventList = await _sender.Send(query, cancellationToken);
-        return Ok(eventList);
+        var command = new DeleteEventCommand(id);
+        var result = await _sender.Send(command, cancellationToken);
+        if (!result)
+            return NotFound("Event not found or has bookings.");
+        return NoContent();
     }
 }

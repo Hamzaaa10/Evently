@@ -13,8 +13,8 @@ public class CreateEventCommandHandler
     private readonly IMapper _mapper;
 
     public CreateEventCommandHandler(
-      
-        IUnitOfWork unitOfWork ,
+
+        IUnitOfWork unitOfWork,
          IMapper mapper)
     {
         _unitOfWork = unitOfWork;

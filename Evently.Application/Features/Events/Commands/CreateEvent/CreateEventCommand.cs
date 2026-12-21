@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using Evently.Domain.Enums;
+using MediatR;
 
 namespace Evently.Application.Features.Events.Commands.CreateEvent;
 
@@ -7,5 +8,7 @@ public record CreateEventCommand(
     string Description,
     DateTime StartDate,
     DateTime EndDate,
-    int VenueId
+    int VenueId,
+        EventType Type
+
 ) : IRequest<int>;

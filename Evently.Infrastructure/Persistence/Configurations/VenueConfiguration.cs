@@ -22,7 +22,8 @@ namespace Evently.Infrastructure.Persistence.Configurations
                 .WithOne(s => s.Venue)
                 .HasForeignKey(s => s.VenueId)
                 .OnDelete(DeleteBehavior.Cascade);
-            builder.HasIndex(v => new { v.Id, v.Name }).IsUnique();
+            builder.HasIndex(v => new { v.Name, v.Address })
+                   .IsUnique();
             builder.ToTable(table =>
             {
                 table.HasCheckConstraint(

@@ -1,8 +1,6 @@
 ﻿using Evently.Application.Abstractions.Persistence;
 using Evently.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.EntityFrameworkCore;
 
 namespace Evently.Infrastructure.Persistence.Repositories
 {
@@ -12,6 +10,16 @@ namespace Evently.Infrastructure.Persistence.Repositories
         public VenueRepository(ApplicationDbContext context)
             : base(context)
         {
+
+        }
+        public async Task<bool> ExistsByNameAndAddressAsync(
+    string name,
+    string address,
+    CancellationToken cancellationToken = default)
+        {
+            return await _context.Venues.AnyAsync(
+                v => v.Name == name && v.Address == address,
+                cancellationToken);
         }
     }
 }

@@ -14,7 +14,6 @@
   <ItemGroup>
     <Folder Include="Abstractions\Services\" />
     <Folder Include="Features\Bookings\" />
-    <Folder Include="Features\Venues\" />
   </ItemGroup>
 
   <PropertyGroup>
