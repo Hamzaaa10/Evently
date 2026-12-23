@@ -55,8 +55,7 @@ public class EventsController : ControllerBase
     }
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateEvent(
-    int id,
-    UpdateEventCommand command,
+    int id,      UpdateEventCommand command,
     CancellationToken cancellationToken)
     {
         var result = await _sender.Send(

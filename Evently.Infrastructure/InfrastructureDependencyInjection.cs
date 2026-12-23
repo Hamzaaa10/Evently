@@ -15,6 +15,7 @@ public static class InfrastructureDependencyInjection
         services.AddScoped<IEventRepository, EventRepository>();
         services.AddScoped<IVenueRepository, VenueRepository>();
         services.AddScoped<IBookingRepository, BookingRepository>();
+        services.AddScoped<IVenueSectionRepository, VenueSectionRepository>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 

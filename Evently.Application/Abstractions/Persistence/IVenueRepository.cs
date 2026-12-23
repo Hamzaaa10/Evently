@@ -8,6 +8,7 @@ namespace Evently.Application.Abstractions.Persistence
         Task<bool> ExistsByNameAndAddressAsync(
     string name,
     string address,
-    CancellationToken cancellationToken = default);
+    CancellationToken cancellationToken = default,
+    int? venueIdToExclude = null);
     }
 }

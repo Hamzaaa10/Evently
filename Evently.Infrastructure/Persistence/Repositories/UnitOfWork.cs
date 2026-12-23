@@ -1,5 +1,4 @@
 ﻿using Evently.Application.Abstractions.Persistence;
-using Evently.Infrastructure.Persistence;
 
 namespace Evently.Infrastructure.Persistence.Repositories;
 
@@ -11,15 +10,19 @@ public class UnitOfWork : IUnitOfWork
     public IVenueRepository Venues { get; }
     public IBookingRepository Bookings { get; }
 
+    public IVenueSectionRepository VenueSections { get; }
+
     public UnitOfWork(
         ApplicationDbContext context,
         IEventRepository events,
         IVenueRepository venues,
+        IVenueSectionRepository venueSections,
         IBookingRepository bookings)
     {
         _context = context;
         Events = events;
         Venues = venues;
+        VenueSections = venueSections;
         Bookings = bookings;
     }
 

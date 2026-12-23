@@ -15,10 +15,13 @@ namespace Evently.Infrastructure.Persistence.Repositories
         public async Task<bool> ExistsByNameAndAddressAsync(
     string name,
     string address,
-    CancellationToken cancellationToken = default)
+    CancellationToken cancellationToken = default,
+    int? venueIdToExclude = null)
         {
             return await _context.Venues.AnyAsync(
-                v => v.Name == name && v.Address == address,
+                v => v.Name == name
+                  && v.Address == address
+                  && (!venueIdToExclude.HasValue || v.Id != venueIdToExclude.Value),
                 cancellationToken);
         }
     }
